@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dot Ecosystem Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div id="hudStats" class="hud-stats">Day 00 | 00:00 (NIGHT) | Speed: 1x</div>
+      <div class="hud-actions">
+        <button id="pauseBtn" type="button">Pause [Space]</button>
+        <button id="speedDownBtn" type="button">0.5x [-]</button>
+        <button id="speedUpBtn" type="button">2x [+]</button>
+        <button id="resetBtn" type="button">Reset [R]</button>
+        <button id="shareBtn" class="primary" type="button">Copy Experiment Link</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="canvas-column">
+        <canvas id="simCanvas" width="1060" height="640"></canvas>
+        <canvas id="graphCanvas" width="1060" height="120"></canvas>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Resource Meter</h2>
+          <div class="meter-row">
+            <div class="meter-track">
+              <div id="meterFill" class="meter-fill"></div>
+            </div>
+            <div class="meter-readout">
+              <div id="resourcePct" class="big-stat">100%</div>
+              <div id="birthMult" class="sub-stat">Birth Mult: 1.00x</div>
+              <div id="popDrain" class="sub-stat">Pop Drain: -0%</div>
+              <div id="effectiveRates" class="rates-box">R: 67% | Y: 100% | B: 67%</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Environment & Equilibrium</h2>
+
+          <label class="control">
+            <div class="control-head">
+              <span>Resource Supply</span>
+              <span id="supplyVal">100%</span>
+            </div>
+            <input id="supplySlider" type="range" min="0" max="200" step="5" value="100" />
+          </label>
+
+          <label class="control">
+            <div class="control-head">
+              <span>Red Infight Ratio (R : Prey)</span>
+              <span id="infightVal">2.0 : 1</span>
+            </div>
+            <input id="infightSlider" type="range" min="0.5" max="5.0" step="0.1" value="2.0" />
+          </label>
+
+          <label class="control">
+            <div class="control-head">
+              <span>Population Cap</span>
+              <span id="maxDotsVal">600</span>
+            </div>
+            <input id="maxDotsSlider" type="range" min="150" max="1200" step="50" value="600" />
+          </label>
+
+          <label class="toggle">
+            <input id="stopWhenFedCheck" type="checkbox" checked />
+            <span>Cap Reds to 1 kill / day</span>
+          </label>
+
+          <label class="toggle">
+            <input id="infightEnabledCheck" type="checkbox" checked />
+            <span>Enable Red cannibalism at ratio</span>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Initial Populations</h2>
+
+          <label class="control">
+            <div class="control-head">
+              <span class="dot-label red">Red (Devourers)</span>
+              <span id="initRedVal">6</span>
+            </div>
+            <input id="initRedSlider" type="range" min="1" max="60" step="1" value="6" />
+          </label>
+
+          <label class="control">
+            <div class="control-head">
+              <span class="dot-label yellow">Yellow (Workers)</span>
+              <span id="initYellowVal">25</span>
+            </div>
+            <input id="initYellowSlider" type="range" min="5" max="120" step="1" value="25" />
+          </label>
+
+          <label class="control">
+            <div class="control-head">
+              <span class="dot-label blue">Blue (Fast Prey)</span>
+              <span id="initBlueVal">25</span>
+            </div>
+            <input id="initBlueSlider" type="range" min="0" max="120" step="1" value="25" />
+          </label>
+        </section>
+
+        <p class="legend">
+          White outline on Red = Fed today.<br />
+          Newborn Reds starve at midnight if unfed on Day 1.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="sim.js"></script>
+</body>
+</html>
